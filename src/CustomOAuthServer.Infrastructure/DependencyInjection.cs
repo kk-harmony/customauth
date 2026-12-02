@@ -36,6 +36,8 @@ public static class DependencyInjection
         services.AddHealthChecks()
             .AddCheck<NpgsqlHealthCheck>("postgresql", tags: ["ready"]);
 
+        services.AddHostedService<DatabaseKeepAliveService>();
+
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IClientAdminService, ClientAdminService>();
         services.AddScoped<ILoginProtectionService, LoginProtectionService>();
@@ -45,6 +47,7 @@ public static class DependencyInjection
 
         services.AddOptions<SeedOptions>().BindConfiguration(SeedOptions.SectionName);
         services.AddOptions<DatabaseOptions>().BindConfiguration(DatabaseOptions.SectionName);
+        services.AddOptions<DatabaseKeepAliveOptions>().BindConfiguration(DatabaseKeepAliveOptions.SectionName);
         services.AddOptions<SecurityOptions>().BindConfiguration(SecurityOptions.SectionName);
 
         services.AddCustomOpenIddictServer(configuration, environment);
