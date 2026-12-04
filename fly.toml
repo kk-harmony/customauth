@@ -22,6 +22,9 @@ primary_region = 'iad'
   OAuthServer__AllowedOrigins__1 = 'https://nepalishabda.netlify.app'
   Seed__Enabled = 'false'
   Seed__DemoUsers = 'false'
+  # Daily SELECT 1. Neon free compute still suspends after ~5 minutes idle.
+  DatabaseKeepAlive__Enabled = 'true'
+  DatabaseKeepAlive__Interval = '1.00:00:00'
   Serilog__MinimumLevel = 'Warning'
 
 [[mounts]]
